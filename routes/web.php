@@ -30,6 +30,7 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
 
 Route::get('/', HomeController::class)->name('home');
+Route::get('/v2', [HomeController::class, 'v2'])->name('home.v2');
 Route::inertia('/about', 'About')->name('about');
 Route::get('/services', ServicesController::class)->name('services');
 Route::get('/booking', [BookingController::class, 'create'])->name('booking');

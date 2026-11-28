@@ -15,4 +15,12 @@ class HomeController extends Controller
             'services' => $catalog->services(),
         ]);
     }
+
+    public function v2(PublicCatalogService $catalog): Response
+    {
+        return Inertia::render('HomeV2', [
+            'categories' => $catalog->categories(),
+            'services' => $catalog->services(),
+        ]);
+    }
 }

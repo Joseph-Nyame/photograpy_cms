@@ -12,7 +12,7 @@ createInertiaApp({
   title: title => title ? `${title} — Lumen Studio` : 'Lumen Studio — Photography in Accra',
   resolve: name => pages[`./pages/${name}.vue`](),
   layout: (name, page) => {
-    if (name === 'Auth/Login') return null
+    if (name === 'Auth/Login' || name === 'HomeV2') return null
     return page.url.startsWith('/admin') ? AdminLayout : PublicLayout
   },
   setup({ el, App, props, plugin }) {
